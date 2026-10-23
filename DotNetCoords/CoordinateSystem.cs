@@ -2,31 +2,21 @@ using System;
 
 namespace DotNetCoords
 {
-  internal sealed class EastingNorthing
+  internal sealed class EastingNorthing(double easting, double northing)
   {
-    public EastingNorthing(double easting, double northing)
-    {
-      Easting = easting;
-      Northing = northing;
-    }
-
-    public double Easting { get; }
-    public double Northing { get; }
+    public double Easting { get; } = easting;
+    public double Northing { get; } = northing;
   }
 
   /// <summary>
   /// Base class for classes defining co-ordinate systems.
   /// </summary>
-  public abstract class CoordinateSystem 
+  /// <remarks>
+  /// Initializes a new instance of the <see cref="CoordinateSystem"/> class.
+  /// </remarks>
+  /// <param name="datum">The datum.</param>
+  public abstract class CoordinateSystem(Datum.Datum datum)
   {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CoordinateSystem"/> class.
-    /// </summary>
-    /// <param name="datum">The datum.</param>
-    protected CoordinateSystem(Datum.Datum datum)
-    {
-      Datum = datum;
-    }
 
     /// <summary>
     /// Convert a co-ordinate in the co-ordinate system to a point represented
@@ -169,6 +159,6 @@ namespace DotNetCoords
     /// Gets the datum.
     /// </summary>
     /// <value>The datum.</value>
-    public Datum.Datum Datum { get; }
+    public Datum.Datum Datum { get; } = datum;
   }
 }

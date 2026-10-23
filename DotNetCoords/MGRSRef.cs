@@ -129,8 +129,8 @@ namespace DotNetCoords
      * Northing characters
      */
     private static readonly char[] NorthingIDs =
-        { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M',
-            'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V' };
+        [ 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M',
+            'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V' ];
 
     /// <summary>
     /// Create a new MGRS reference object from the given UTM reference. It is
@@ -311,23 +311,15 @@ namespace DotNetCoords
     const int LetterY              =24;   /* ARRAY INDEX FOR LETTER Y               */
     const int LetterZ = 25;   /* ARRAY INDEX FOR LETTER Z               */
 
-    private struct LatitudeBand
+    private struct LatitudeBand(long letter, double minNorthing, double north, double south)
     {
-      private readonly long _letter;            /* letter representing latitude band  */
-      internal readonly double MinNorthing;    /* minimum northing for latitude band */
-      internal double North;           /* upper latitude for latitude band   */
-      internal double South;           /* lower latitude for latitude band   */
-
-      public LatitudeBand(long letter, double minNorthing, double north, double south)
-      {
-        _letter = letter; 
-        MinNorthing = minNorthing; 
-        North = north;
-        South = south;
-      }
+      private readonly long _letter = letter;            /* letter representing latitude band  */
+      internal readonly double MinNorthing = minNorthing;    /* minimum northing for latitude band */
+      internal double North = north;           /* upper latitude for latitude band   */
+      internal double South = south;           /* lower latitude for latitude band   */
     }
 
-    private readonly LatitudeBand[] _latitudeBandTable = {
+    private readonly LatitudeBand[] _latitudeBandTable = [
         new LatitudeBand(LetterC, 1100000.0, -72.0, -80.5), 
         new LatitudeBand(LetterD, 2000000.0, -64.0, -72.0),
         new LatitudeBand(LetterE, 2800000.0, -56.0, -64.0),
@@ -348,7 +340,7 @@ namespace DotNetCoords
         new LatitudeBand(LetterV, 6200000.0, 64.0, 56.0),
         new LatitudeBand(LetterW, 7000000.0, 72.0, 64.0),
         new LatitudeBand(LetterX, 7900000.0, 84.5, 72.0)
-      };
+      ];
 
     void Get_Latitude_Band_Min_Northing(char letter, out double minNorthing)
     /*

@@ -10,7 +10,7 @@ namespace DotNetCoords
   /// </summary>
   public class FixPhrase : CoordinateSystem
   {
-    private string fixPhrase;
+    private readonly string fixPhrase;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FixPhrase"/> class with a latitude and longitude.
@@ -155,7 +155,7 @@ namespace DotNetCoords
       return _string.Substring(_string.Length + pos);
     }
 
-    static string[] wordlist = [
+    static readonly string[] wordlist = [
         "abacus",
         "abdomen",
         "abdominal",
