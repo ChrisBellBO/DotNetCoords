@@ -321,7 +321,7 @@ namespace TestDotNetCoords
       OSRef osRef2 = latLng.ToOSRef();
 
       Assert.AreEqual(osRef.Easting, osRef2.Easting, 0.1);
-      Assert.AreEqual(osRef2.Northing, osRef2.Northing, 0.1);
+      Assert.AreEqual(osRef.Northing, osRef2.Northing, 0.1);
     }
 
     [TestMethod]
@@ -520,8 +520,8 @@ namespace TestDotNetCoords
       ll.ToWGS84();
 
       // testing lat/lng against conversions on https://irish.gridreferencefinder.com/ and https://gnss.osi.ie/new-converter/
-      Assert.AreEqual(ll.Latitude, 53.34979391184205, 0.00001);
-      Assert.AreEqual(ll.Longitude, -6.260247772634605, 0.00001);
+      Assert.AreEqual(53.34979391184205, ll.Latitude, 0.00001);
+      Assert.AreEqual(-6.260247772634605, ll.Longitude, 0.00001);
     }
 
     [TestMethod]
